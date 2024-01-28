@@ -1,4 +1,15 @@
 ## Get the list of players from the logs
-```sh
-grep " joined the game" *.log | awk '{print $4}' | sort -u
-```
+
+* Command:
+
+  ```sh
+  grep " joined the game" *.log | awk '{print $4}' | sort -u
+  ```
+
+* Explanation:
+
+   grep "joined the game" server.log: This filters out lines that contain the string "joined the game" from the Minecraft server log file.
+
+   awk '{print $4}': This extracts the player names from the lines. It assumes that the player name is the fourth field in the log entry. If your log format is different, you may need to adjust the field number accordingly.
+
+   sort -u: This sorts the extracted player names and removes duplicates (-u stands for unique).

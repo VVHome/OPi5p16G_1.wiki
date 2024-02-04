@@ -38,45 +38,46 @@
 
 ## 10. Command Examples
    - Backup Script:
+     
      ```sh
      #!/bin/bash
 
-     # Minecraft servers directory
-     SERVERS_DIR="/home/servers"
+     # Définir le fuseau horaire à utiliser
+     export TZ="America/New_York"
 
-     # Backups directory
-     BACKUP_DIR="${SERVERS_DIR}/backups"
+     # Dossier des serveurs Minecraft
+     SERVERS_DIR="/home/servers/minecraft"
 
-     # Execute the start_server.sh script
-     LAUNCHER_SCRIPT="${SERVERS_DIR}/start_server.sh"
+     # Dossier des backups
+     BACKUP_DIR="/home/servers/backups"
 
-     # Create the backup directory if it does not exist
+     # Cree le dissier backup si il n existe pas
      if [ ! -d "$BACKUP_DIR" ]; then
          mkdir -p "$BACKUP_DIR"
      fi
 
      # Get a list of screen sessions starting with "minecraft"
-     MINECRAFT_SCREENS=$(screen -ls | grep -oE '\S+\.(\S+)' | awk -F'.' '{print $2}')
-     
-     # Loop through all Minecraft screens
+     MINECRAFT_SCREENS=$(screen -ls | grep -oE '\S+\.(minecraft)(\S+)' | awk -F'.' '{print $2}')
+
+     # Boucle a travers tous les screen Minecraft
      for SCREEN_NAME in $MINECRAFT_SCREENS; do
-         # Stop the session with the "stop" command
+         # Arrete la session avec la commande "stop"
          screen -S "$SCREEN_NAME" -p 0 -X stuff "stop$(printf \\r)"
-     
+
          while screen -list | grep -q "$SCREEN_NAME"; do
-             echo "Waiting for '${SCREEN_NAME}' to close..."
+             echo "En attente de la fermeture de '${SCREEN_NAME}'..."
              sleep 1
          done
-     
+
          cd $SERVERS_DIR
 
-         # Archive the server directory
+         # Archiver le dossier du serveur
          DATE=$(date '+%Y-%m-%d_%H-%M-%S')
          tar -czvf "${BACKUP_DIR}/${SCREEN_NAME}_${DATE}.tar.gz" "$SCREEN_NAME"
      done
 
-     # Restart the servers
-     nohup ./minecraft_startup.sh &
+     # Relancer les serveurs
+     nohup ./startup.sh &
      ```
    - Files transfer command
      ```sh

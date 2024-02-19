@@ -81,7 +81,7 @@
      ```
    - Files transfer command
      ```sh
-     scp servers@orangepi.hole:/home/servers/backups/* Z:\Backups
+     scp servers@orangepi.hole:backups/* D:\Backups
      ```
    - Cron Job:
      ```sh

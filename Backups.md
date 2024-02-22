@@ -94,33 +94,33 @@
 
    - Backup pruning
 
-   ```py
-   import os
-   import datetime
-   import re
+     ```py
+     import os
+     import datetime
+     import re
    
-   def select_backups(directory):
-       today = datetime.date.today()
-       three_months_ago = today - datetime.timedelta(days=3*30)  # Assuming 30 days per month for simplicity
+     def select_backups(directory):
+         today = datetime.date.today()
+         three_months_ago = today - datetime.timedelta(days=3*30)  # Assuming 30 days per month for simplicity
        
-       for filename in os.listdir(directory):
-           if filename.endswith('.tar.gz'):
-               # Extract date from filename using regular expression
-               match = re.search(r'\d{4}-\d{2}-\d{2}', filename)
-               if match:
-                   backup_date_str = match.group()
-                   backup_date = datetime.datetime.strptime(backup_date_str, '%Y-%m-%d').date()
+         for filename in os.listdir(directory):
+             if filename.endswith('.tar.gz'):
+                 # Extract date from filename using regular expression
+                 match = re.search(r'\d{4}-\d{2}-\d{2}', filename)
+                 if match:
+                     backup_date_str = match.group()
+                     backup_date = datetime.datetime.strptime(backup_date_str, '%Y-%m-%d').date()
                    
-                   if backup_date < three_months_ago:
-                       # Keep a backup per week for fun
-                       if backup_date.day % 7 == 0:
-                           print(f"Kept backup: {filename}")
-                           continue  # Skip deletion
-                       else:
-                           os.remove(os.path.join(directory, filename))
-                           print(f"Deleted backup: {filename}")
+                     if backup_date < three_months_ago:
+                         # Keep a backup per week for fun
+                         if backup_date.day % 7 == 0:
+                             print(f"Kept backup: {filename}")
+                             continue  # Skip deletion
+                         else:
+                             os.remove(os.path.join(directory, filename))
+                             print(f"Deleted backup: {filename}")
    
-   # Example usage
-   backup_directory = "D:\\Backups"
-   select_backups(backup_directory)
-   ```
+     # Example usage
+     backup_directory = "D:\\Backups"
+     select_backups(backup_directory)
+     ```
